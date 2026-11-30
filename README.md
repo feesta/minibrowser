@@ -39,10 +39,36 @@ with back, forward, the address and a reload button that turns into stop while
 a page loads. It tucks away again when the mouse leaves. Drag the bar's
 background to move the window.
 
-⌘L address bar · ⌘R reload · ⌘← back · ⌘→ forward · ⌘Q quit
+⌘L address bar · ⌘R reload · ⌘← back · ⌘→ forward · ⇧⌘N new identity · ⌘Q quit
 
 Only http, https and file URLs load. Anything else is dropped, so a page can
 never open another app.
+
+## Privacy
+
+mini is built to make each visit hard to link to the last. It is not a
+general-purpose browser, and some pages will break.
+
+- **Fingerprinting is fuzzed.** Canvas and WebGL pixels, audio samples and
+  canvas text widths that a page reads come back with slight noise. The
+  graphics card reads as "Apple GPU", and the screen, core count and language
+  list read as common values. Clocks tick in jittered 2 ms steps, and the
+  browser's load timings are withheld. The noise is the same for a site all
+  session and changes when you relaunch. WebRTC is gone, so a page can't learn
+  your local network address.
+- **Audio asks first.** Any sound, from a video, an audio element or Web Audio,
+  waits until you answer "play audio from …?" in the bar. Muted video plays
+  freely. Your answer holds until quit.
+- **No permission prompts.** Camera, microphone and location requests are
+  refused without asking. WebCrypto keys a page stores are protected with a
+  key held in memory, so the system keychain is never involved.
+- **No third-party cookies**, on top of nothing being kept after quit.
+
+The shield next to reload fills in once a page has read something mini fuzzes.
+Click it to see what was read, turn fuzzing off for the site, allow or block
+its audio, or start a **New Identity** (⇧⌘N): fresh noise, no cookies or
+storage, no history and no per-site choices, the same as quitting and
+relaunching, and then the page reloads.
 
 ## Files
 
