@@ -155,10 +155,15 @@ let reloadIcon = NSImage(size: NSSize(width: 24, height: 24), flipped: false) { 
 
 // Bar: lives in the strip above the page, clipped to it, invisible until the mouse arrives, lets clicks through while hidden
 class Bar: NSView {
-    override var mouseDownCanMoveWindow: Bool { true }
+    var dragging = false
     override func mouseDown(with e: NSEvent) {   // putty background drags the window, like a title bar
-        dbg("drag")
+        dragging = false
         if field.currentEditor() != nil { ctl.leaveField() }
+    }
+    override func mouseDragged(with e: NSEvent) {   // the move starts once the mouse moves, so a plain click starts none
+        guard !dragging else { return }
+        dragging = true
+        dbg("drag")
         win.performDrag(with: e)
     }
     override func hitTest(_ p: NSPoint) -> NSView? { alphaValue == 0 ? nil : super.hitTest(p) }
